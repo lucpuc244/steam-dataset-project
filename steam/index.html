@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Steam Games Analytics</title>
+
+  <link rel="stylesheet" href="style.css"/>
+
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+
+<body>
+
+<div class="page">
+
+  <header class="header">
+
+    <div>
+      <p class="eyebrow">LucPuc</p>
+
+      <h1>Steam Games Analytics</h1>
+
+      <p class="subtitle">
+        Explore Steam games from the last five years by genre, year,
+        price, reviews, platforms and popularity.
+      </p>
+    </div>
+
+    <div class="top-stat">
+      <span>All years</span>
+      <strong id="totalGames">0</strong>
+      <small>loaded games</small>
+    </div>
+
+  </header>
+
+  <section class="controls">
+
+    <div class="control-card">
+      <label>Genre filter</label>
+
+      <select id="genreFilter">
+        <option value="all">All genres</option>
+      </select>
+    </div>
+
+    <div class="control-card">
+      <label>Sort games by</label>
+
+      <select id="sortFilter">
+        <option value="reviews">Most reviews</option>
+        <option value="rating">Highest rating</option>
+        <option value="price">Highest price</option>
+        <option value="ccu">Peak CCU</option>
+      </select>
+    </div>
+
+    <div class="control-card year-card">
+
+      <label>Manual year filter</label>
+
+      <div class="year-row">
+        <input
+          type="range"
+          id="yearSlider"
+          min="2021"
+          max="2025"
+          value="2025"
+        />
+
+        <strong id="yearValue">2025</strong>
+      </div>
+
+    </div>
+
+    <button id="animationBtn">
+      Start animation
+    </button>
+
+    <button id="resetBtn">
+      Reset
+    </button>
+
+  </section>
+
+  <section class="stats-grid">
+
+    <div class="stat-card">
+      <span>Total games</span>
+      <strong id="gamesCount">0</strong>
+    </div>
+
+    <div class="stat-card">
+      <span>Average price</span>
+      <strong id="avgPrice">$0</strong>
+    </div>
+
+    <div class="stat-card">
+      <span>Free games</span>
+      <strong id="freeGames">0%</strong>
+    </div>
+
+    <div class="stat-card">
+      <span>Total reviews</span>
+      <strong id="totalReviews">0</strong>
+    </div>
+
+  </section>
+
+  <main class="dashboard-layout">
+
+    <section class="left-charts">
+
+      <article class="chart-card">
+        <h2>Games by genre</h2>
+        <p>Click a bar to filter the dashboard.</p>
+
+        <svg id="genreChart"></svg>
+      </article>
+
+      <article class="chart-card">
+        <h2>Yearly release trend</h2>
+        <p>Animated release growth by year. 2026 is partial-year data, so it may look lower than completed years.</p>
+
+        <svg id="yearChart"></svg>
+      </article>
+
+      <article class="chart-card">
+        <h2>Price vs rating</h2>
+        <p>Each dot is one game.</p>
+
+        <svg id="scatterChart"></svg>
+      </article>
+
+      <article class="chart-card">
+        <h2>Genre comparison</h2>
+        <p>Average reviews by genre.</p>
+
+        <svg id="comparisonChart"></svg>
+      </article>
+
+    </section>
+
+    <aside class="right-panel">
+
+      <div class="panel-header">
+        <h2>Top Games</h2>
+        <p>Updated by filters and year.</p>
+      </div>
+
+      <div id="top-games-list" class="games-list"></div>
+
+    </aside>
+
+  </main>
+
+</div>
+
+<div id="tooltip" class="tooltip"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
